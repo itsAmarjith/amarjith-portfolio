@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f19">
+  <title>Contact Admin | Amarjith A</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <form class="admin-login" id="admin-login">
+      <a class="brand" href="index.html"><span class="brand-mark">A<span>.</span></span><span>AMARJITH<span class="brand-muted">.A</span></span></a>
+      <p class="eyebrow">STATIC DEMO ADMIN</p>
+      <h1>Contact Panel</h1>
+      <label>Username<input type="text" name="username" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="admin-error" id="admin-error" role="alert"></p>
+      <button class="button button-primary" type="submit">Sign in <span>↗</span></button>
+    </form>
+
+    <section class="admin-dashboard" id="admin-dashboard" hidden>
+      <header class="admin-header">
+        <div>
+          <p class="eyebrow">LOCAL CONTACT DATA</p>
+          <h1>Admin Panel</h1>
+        </div>
+        <div class="admin-actions">
+          <a class="button button-secondary" href="index.html">View website</a>
+          <button class="button button-secondary" id="logout-button" type="button">Logout</button>
+        </div>
+      </header>
+      <div class="admin-summary">
+        <div><span>Messages</span><strong id="message-count">0</strong></div>
+        <div><span>Latest message</span><strong id="latest-message">None</strong></div>
+      </div>
+      <div class="admin-toolbar">
+        <input id="submission-search" type="search" placeholder="Search name, email or message" aria-label="Search submissions">
+        <button class="button button-secondary" id="clear-submissions" type="button">Clear messages</button>
+      </div>
+      <div class="submission-list" id="submission-list"></div>
+    </section>
+  </main>
+  <script>
+    const loginForm = document.getElementById('admin-login');
+    const loginError = document.getElementById('admin-error');
+    const dashboard = document.getElementById('admin-dashboard');
+    const submissionList = document.getElementById('submission-list');
+    const searchInput = document.getElementById('submission-search');
+    const storageKey = 'amarjithContactSubmissions';
+
+    function isAuthenticated() {
+      return sessionStorage.getItem('amarjithAdminAuthenticated') === 'true';
+    }
+
+    function showDashboard() {
+      loginForm.hidden = true;
+      dashboard.hidden = false;
+      renderSubmissions();
+    }
+
+    if (isAuthenticated()) showDashboard();
+
+    loginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(loginForm);
+      if (data.get('username') === 'jithuaji066@gmail.com' && data.get('password') === 'Jithu@2003') {
+        sessionStorage.setItem('amarjithAdminAuthenticated', 'true');
+        showDashboard();
+      } else {
+        loginError.textContent = 'Incorrect username or password.';
+      }
+    });
+
+    document.getElementById('logout-button').addEventListener('click', () => {
+      sessionStorage.removeItem('amarjithAdminAuthenticated');
+      dashboard.hidden = true;
+      loginForm.hidden = false;
+      loginForm.reset();
+    });
+
+    function getSubmissions() {
+      return JSON.parse(localStorage.getItem(storageKey) || '[]');
+    }
+
+    function formatDate(value) {
+      return new Intl.DateTimeFormat(undefined, {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      }).format(new Date(value));
+    }
+
+    function renderSubmissions() {
+      const query = searchInput.value.trim().toLowerCase();
+      const submissions = getSubmissions().filter((item) =>
+        [item.name, item.email, item.opportunity, item.interest, item.message]
+          .join(' ')
+          .toLowerCase()
+          .includes(query)
+      );
+      document.getElementById('message-count').textContent = getSubmissions().length;
+      document.getElementById('latest-message').textContent =
+        getSubmissions().length ? formatDate(getSubmissions()[0].submittedAt) : 'None';
+
+      if (!submissions.length) {
+        submissionList.innerHTML = '<div class="admin-empty"><h2>No messages found</h2><p>Submissions from this browser will appear here.</p></div>';
+        return;
+      }
+
+      submissionList.innerHTML = submissions.map((item) => `
+        <article class="submission-card">
+          <div class="submission-meta">
+            <strong>${escapeHtml(item.name)}</strong>
+            <time>${formatDate(item.submittedAt)}</time>
+          </div>
+          <a href="mailto:${escapeHtml(item.email)}">${escapeHtml(item.email)}</a>
+          <div class="submission-tags">
+            <span>${escapeHtml(item.opportunity || 'Not specified')}</span>
+            <span>${escapeHtml(item.interest || 'Not specified')}</span>
+          </div>
+          <p>${escapeHtml(item.message)}</p>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(value) {
+      const element = document.createElement('div');
+      element.textContent = value || '';
+      return element.innerHTML;
+    }
+
+    searchInput.addEventListener('input', renderSubmissions);
+    document.getElementById('clear-submissions').addEventListener('click', () => {
+      if (confirm('Clear all contact submissions from this browser?')) {
+        localStorage.removeItem(storageKey);
+        renderSubmissions();
+      }
+    });
+  </script>
+</body>
+</html>
