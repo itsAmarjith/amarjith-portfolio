@@ -5,20 +5,19 @@ Open this folder in VS Code and use the Live Server extension, or run:
 `python -m http.server 8000`
 Then visit `http://localhost:8000`.
 
-## Deploy to Netlify
-This is a static HTML/CSS/JavaScript site; no build command is needed. The included
-`netlify.toml` publishes the project root.
+## Deploy
+This is a static HTML/CSS/JavaScript site. Push the repository to a static host
+such as GitHub Pages or Netlify.
 
-1. Push this folder to a Git provider and import the repository in Netlify, or drag
-   and drop the folder's contents at `https://app.netlify.com/drop`.
-2. Set the Netlify site name to `amarjith-a-portfolio` in **Site configuration >
-   General > Change site name**. The resulting address will be
-   `https://amarjith-a-portfolio.netlify.app` if the name is available.
-3. After deployment, open **Forms** in Netlify and confirm form detection is enabled.
-   If you enable it after the first deploy, redeploy the site.
-4. Submit a test inquiry and verify it appears in Netlify Forms.
+The contact form submits through FormSubmit to `jithuaji066@gmail.com`.
+FormSubmit sends a confirmation/activation email to that address after the first
+submission. Open that email and activate the address before relying on the form.
+If activation is not completed, hosted submissions will not be delivered.
 
-The contact form is configured for Netlify Forms. It will not send messages when opened as a local file. The site is a static portfolio; the Django event-management website is presented as a featured project case study, not as a running Django backend inside this static site.
+The form will not send messages when opened as a local file or on localhost. In
+those environments, submissions are saved only to the browser's local admin
+panel. The Django event-management website is presented as a featured project
+case study, not as a running Django backend inside this static site.
 
 ## Before publishing
 - Add actual project screenshots and repository/demo URLs.

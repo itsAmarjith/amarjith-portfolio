@@ -42,8 +42,8 @@ sections.forEach((section) => sectionObserver.observe(section));
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Netlify Forms handles submissions after deployment. This message is only
-// shown if the form is opened locally or the static page is not on Netlify.
+// FormSubmit delivers hosted submissions by email. Local previews store
+// submissions in the browser for the admin panel.
 const form = document.querySelector('.contact-form');
 const feedback = document.querySelector('.form-feedback');
 form.addEventListener('submit', (event) => {
