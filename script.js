@@ -44,6 +44,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const form = document.querySelector('.contact-form');
 const feedback = document.querySelector('.form-feedback');
+form.querySelector('[name="_next"]').value = new URL('thank-you.html', window.location.href).href;
 form.addEventListener('submit', (event) => {
   if (!form.checkValidity()) {
     event.preventDefault();
