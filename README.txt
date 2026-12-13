@@ -5,19 +5,18 @@ Open this folder in VS Code and use the Live Server extension, or run:
 `python -m http.server 8000`
 Then visit `http://localhost:8000`.
 
-## Deploy
-This is a static HTML/CSS/JavaScript site. Push the repository to a static host
-such as GitHub Pages or Netlify.
+## Contact submissions and admin
+The contact form emails inquiries through FormSubmit and saves a copy in the
+submitting browser's local storage. Open `admin.html` in that same browser to
+view, search, or clear those locally stored messages.
 
-The contact form submits through FormSubmit to `jithuaji066@gmail.com`.
-FormSubmit sends a confirmation/activation email to that address after the first
-submission. Open that email and activate the address before relying on the form.
-If activation is not completed, hosted submissions will not be delivered.
+This local inbox is not shared with the site owner when a visitor submits from
+another device or browser, and it has no login protection. Use a hosted database
+and authenticated admin dashboard if messages need to be collected across
+visitors and devices.
 
-The form will not send messages when opened as a local file or on localhost. In
-those environments, submissions are saved only to the browser's local admin
-panel. The Django event-management website is presented as a featured project
-case study, not as a running Django backend inside this static site.
+The Django event-management website is presented as a featured project case
+study, not as a running Django backend inside this static site.
 
 ## Before publishing
 - Add actual project screenshots and repository/demo URLs.

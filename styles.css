@@ -210,6 +210,16 @@ body.dark-theme .hero h1 span{
   margin-top:5px;
   font-size:18px;
 }
+.admin-notice{
+  margin:0 0 14px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:rgba(17,27,43,.52);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
 .admin-toolbar{
   display:flex;
   gap:10px;

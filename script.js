@@ -42,8 +42,6 @@ sections.forEach((section) => sectionObserver.observe(section));
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// FormSubmit delivers hosted submissions by email. Local previews store
-// submissions in the browser for the admin panel.
 const form = document.querySelector('.contact-form');
 const feedback = document.querySelector('.form-feedback');
 form.addEventListener('submit', (event) => {
@@ -52,23 +50,27 @@ form.addEventListener('submit', (event) => {
     form.reportValidity();
     return;
   }
-  if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-    event.preventDefault();
+
+  try {
     const data = new FormData(form);
     const submission = {
       id: Date.now(),
-      name: data.get('name'),
-      email: data.get('email'),
+      name: data.get('name').trim(),
+      email: data.get('email').trim(),
       opportunity: data.get('opportunity'),
       interest: data.get('interest'),
-      message: data.get('message'),
+      message: data.get('message').trim(),
       submittedAt: new Date().toISOString()
     };
-    const submissions = JSON.parse(localStorage.getItem('amarjithContactSubmissions') || '[]');
+    const storageKey = 'amarjithContactSubmissions';
+    const submissions = JSON.parse(localStorage.getItem(storageKey) || '[]');
     submissions.unshift(submission);
-    localStorage.setItem('amarjithContactSubmissions', JSON.stringify(submissions));
-    form.reset();
-    feedback.textContent = 'Thank you. Your message was saved to the local admin panel.';
+    localStorage.setItem(storageKey, JSON.stringify(submissions));
+    feedback.textContent = 'Message saved on this browser. Sending your inquiry...';
     feedback.classList.add('success');
+  } catch (error) {
+    event.preventDefault();
+    feedback.textContent = 'This browser could not save your message. Please email directly instead.';
+    feedback.classList.remove('success');
   }
 });
